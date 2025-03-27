@@ -57,7 +57,7 @@ async def echo(message: Message, command: CommandObject):
 @dp.message(F.text.lower() == "дроч")
 async def droch(message: Message):
     if message.reply_to_message.from_user.id == 1307118150:
-        await bot.edit_message_text("я свинья", message.chat.id, message.message_id)
+        await message.edit_text("я свинья")
     else:
         pass
 
