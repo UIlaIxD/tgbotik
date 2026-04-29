@@ -1,4 +1,3 @@
-from telethon import TelegramClient, events
 from aiogram import Dispatcher, Router, Bot, F
 from aiogram.filters import Command, CommandObject
 from aiogram.types import Message, Sticker, ReplyParameters, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
