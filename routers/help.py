@@ -15,7 +15,7 @@ async def help(message: Message):
 
 @helprouter.callback_query(F.data == 'comands')
 async def send_like(callback: CallbackQuery):
-    await callback.message.edit_text("используй / вместо !\n!ustart\n!uhelp\n!idea\n\nИгровые:\n!777\n!footbik\n!basket\n!kosti\n!bigyaitsa\n!dart", reply_markup=InlineKeyboardMarkup(inline_keyboard=back))
+    await callback.message.edit_text("/ustart\n/uhelp\n/idea\n\nИгровые:\nНастройка режимов игры\n/gamemode\nУзнать счёт /score\n/leaderboard\n\n/777\n/footbik\n/basket\n/kosti\n/bowling\n/dart", reply_markup=InlineKeyboardMarkup(inline_keyboard=back))
     await callback.answer()
 
 @helprouter.callback_query(F.data == 'stickers')
@@ -30,7 +30,7 @@ async def okaki(callback: CallbackQuery):
 
 @helprouter.callback_query(F.data == 'others')
 async def others(callback: CallbackQuery):
-    await callback.message.edit_text("Бот реагирует на:\nчего, бля/похуй, ля ля, понял/спасибо", reply_markup=InlineKeyboardMarkup(inline_keyboard=back))
+    await callback.message.edit_text("Бот реагирует на:\nчего, бля/похуй, ля ля, понял/спасибо, алё", reply_markup=InlineKeyboardMarkup(inline_keyboard=back))
     await callback.answer()
 
 @helprouter.callback_query(F.data == 'back')

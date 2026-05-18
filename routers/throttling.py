@@ -5,6 +5,8 @@ from typing import Any, Awaitable, Callable, Dict, MutableMapping, Optional, Uni
 from aiogram import BaseMiddleware
 from aiogram.types import Message, CallbackQuery, Update, TelegramObject
 from aiogram.dispatcher.flags import get_flag
+from db.gamedb import is_user_started, register_user, unregister_user
+from aiogram.exceptions import TelegramForbiddenError
 
 logger = logging.getLogger(__name__)
 
@@ -92,3 +94,32 @@ class ThrottlingMiddleware(BaseMiddleware):
     def clear_storage(cls):
         """Очищает всё хранилище (полезно при перезапуске)"""
         throttle_storage.clear()
+
+
+#                                CHECK_REG
+
+
+class CheckUserMiddleware(BaseMiddleware):
+    async def __call__(self, handler, event, data):
+        try:
+            if isinstance(event, Message):
+                user_id = event.from_user.id
+                if event.chat.type == "private":
+                    await register_user(user_id)  # авторегистрация при ЛЮБОМ сообщении в личку
+                if event.text and event.text.startswith('/'):
+                    cmd = event.text.split()[0]
+                    if cmd != '/start' and not await is_user_started(user_id):
+                        await event.answer("Сначала напишите /start в личные сообщения боту, чтобы зарегистрироваться")
+                        return
+            elif isinstance(event, CallbackQuery):
+                user_id = event.from_user.id
+                if not await is_user_started(user_id):
+                    await event.answer("Сначала напишите любое сообщение в личные сообщения боту", show_alert=True)
+                    return
+            return await handler(event, data)
+        except TelegramForbiddenError:
+            if hasattr(event, 'from_user') and event.from_user:
+                await unregister_user(event.from_user.id)
+                logger.info(f"Пользователь {event.from_user.id} заблокировал бота, удалён из рассылки")
+            return
+

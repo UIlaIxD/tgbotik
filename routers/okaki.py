@@ -46,14 +46,14 @@ async def ogadem(message: Message, bot: Bot):
     elif message.reply_to_message == None:
         await bot.send_sticker(message.chat.id, 'CAACAgIAAxkBAAEPIIZomcK-Nqh63dlYLTTNpa63j8QuEwACGHYAAu75eUr26VuzyhGhITYE')
 
-@okakirouter.message(F.text.lower() == "а чё так")
+@okakirouter.message(F.text.lower().in_(["а чё так", "а че так"]))
 async def achetak(message: Message, bot: Bot):
     if message.reply_to_message != None:
         await bot.send_sticker(message.chat.id, 'CAACAgIAAxkBAAEPIIhomcLeNVqVrJlWtk2d3x5ywKdQngACtXUAAql0gEoNkpVoJxuKiDYE', reply_parameters=ReplyParameters(message_id=message.reply_to_message.message_id))
     elif message.reply_to_message == None:
         await bot.send_sticker(message.chat.id, 'CAACAgIAAxkBAAEPIIhomcLeNVqVrJlWtk2d3x5ywKdQngACtXUAAql0gEoNkpVoJxuKiDYE')
 
-@okakirouter.message(F.text.lower().contains("кутак"))
+@okakirouter.message(lambda message: message.text and any(word in message.text.lower() for word in ["кутак", "котак"]))
 async def kutak(message: Message, bot: Bot):
     if message.reply_to_message != None:
         await bot.send_sticker(message.chat.id, 'CAACAgIAAxkBAAEPIIpomcL_a1un05Kig0porS_og6L9dQACOnIAAlEYiEqVBMao6Cqd4zYE', reply_parameters=ReplyParameters(message_id=message.reply_to_message.message_id))
